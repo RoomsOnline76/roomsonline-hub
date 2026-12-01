@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useBrandOverride } from "@/hooks/useBrandOverride";
 import { supabase } from "@/integrations/supabase/client";
@@ -159,6 +160,8 @@ export default function RoomShowcase() {
   const mobileBooking = useMobileBooking();
   const [property, setProperty] = useState<Property | null>(null);
   const [room, setRoom] = useState<RoomType | null>(null);
+  const roomFacilityLabels = useAmenityLabels(room?.facilities);
+  const roomAmenityLabels = useAmenityLabels(room?.amenities);
   const [rates, setRates] = useState<RateData[]>([]);
   const [availableUnits, setAvailableUnits] = useState<number | null>(null);
   const [cachedRate, setCachedRate] = useState<CachedRateData | null>(null);
@@ -525,8 +528,8 @@ export default function RoomShowcase() {
   const images = Array.isArray(room.images) 
     ? room.images.map((img: any) => typeof img === 'string' ? img : img?.url).filter(Boolean)
     : [];
-  const facilities = room.facilities || [];
-  const amenities = room.amenities || [];
+  const facilities = roomFacilityLabels;
+  const amenities = roomAmenityLabels;
   // Use liveAvailability if available, fallback to cached
   const displayedAvailability = liveAvailability ?? availableUnits;
   

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { format, addDays } from "date-fns";
@@ -214,6 +215,7 @@ export default function PropertyShowcase() {
   const { createBookingSession } = useNightsBridgeTracking();
   const { trackPropertyView } = useBehavioralMemory();
   const [property, setPropertyData] = useState<Property | null>(null);
+  const facilityLabels = useAmenityLabels(property?.amenities?.facilities);
   const [availability, setAvailability] = useState<Map<string, AvailabilityData>>(new Map());
   const [nextAvailableDay, setNextAvailableDay] = useState<Map<string, { date: string; dayName: string; units: number }>>(new Map());
   const [nightsBridgeAgentCode, setNightsBridgeAgentCode] = useState<string | null>(null);
@@ -995,7 +997,7 @@ export default function PropertyShowcase() {
   const proseFacts = composeProseFacts(property);
   const editorialBlurb = getEditorialBlurb(property);
   const roomTypes = getRoomTypes();
-  const facilities = getFacilities();
+  const facilities = facilityLabels;
   const lowestRate = getOverallLowestRate();
 
 

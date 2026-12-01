@@ -1,4 +1,5 @@
 import { useParams, useSearchParams } from "react-router-dom";
+import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { useEffect, useState, useMemo, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { format, addDays, differenceInCalendarDays, startOfDay, eachDayOfInterval } from "date-fns";
@@ -64,6 +65,7 @@ export default function EmbedProperty() {
   const hidePoweredBy = isFullWhiteLabel || searchParams.get("hide_powered_by") === "1";
 
   const [property, setProperty] = useState<any>(null);
+  const facilityLabels = useAmenityLabels(property?.amenities?.facilities || property?.amenities?.general_facilities);
   const [roomTypes, setRoomTypes] = useState<any[]>([]);
   const [ratePlanMap, setRatePlanMap] = useState<Record<string, { base_rate: number; pricing_model: string }>>({});
   const [pmsCacheMap, setPmsCacheMap] = useState<Record<string, Record<string, { available_units: number; rate: number | null }>>>({});
@@ -821,7 +823,7 @@ export default function EmbedProperty() {
   const images = Array.isArray(property.images) ? property.images : [];
   const galleryImages = images.slice(0, 6).map((img: any) => img?.url || img);
   const heroImage = galleryImages.length > 0 ? galleryImages[activeImageIndex] || galleryImages[0] : null;
-  const facilities = property.amenities?.facilities || property.amenities?.general_facilities || [];
+  const facilities = facilityLabels;
 
   return (
     <div className="font-sans bg-background min-h-screen flex flex-col">

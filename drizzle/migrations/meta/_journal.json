@@ -57,6 +57,13 @@
       "when": 1796143243987,
       "tag": "0007_bind_avatar_update_to_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796144784770,
+      "tag": "0008_public_read_amenity_dictionary",
+      "breakpoints": true
     }
   ]
 }

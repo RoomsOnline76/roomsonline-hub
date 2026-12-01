@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { ChevronDown, ChevronUp, Users, Bed, Bath, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -45,7 +46,7 @@ export function LuxuryRoomCard({
 
   const images = room.images || [];
   const hasImages = images.length > 0;
-  const amenities = room.amenities || room.facilities || [];
+  const amenities = useAmenityLabels(room.amenities || room.facilities);
 
   // Availability status
   const isSoldOut = availableUnits === 0;
