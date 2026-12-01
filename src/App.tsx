@@ -317,6 +317,8 @@ const App = () => (
                         <Route path="/property_listing" element={<PropertyListing />} />
                         <Route path="/auth" element={<Auth />} />
                         <Route path="/property/:id" element={<PropertyShowcase />} />
+                        {/* Short share link (QR codes, booking confirmation) */}
+                        <Route path="/p/:id" element={<PropertyShowcase />} />
                         <Route path="/property/:propertySlug/room/:roomSlug" element={<RoomShowcase />} />
                         <Route path="/property/:propertySlug/room/:roomSlug/availability" element={<RoomAvailability />} />
                         <Route path="/book/:id" element={<Booking />} />
