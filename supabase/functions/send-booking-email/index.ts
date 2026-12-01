@@ -1811,7 +1811,7 @@ Deno.serve(async (req) => {
         
         // Generate brochure HTML via edge function
         const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-        const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+        const brochureServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
         
         const brochureResponse = await fetch(
           `${supabaseUrl}/functions/v1/generate-itinerary-pdf`,
@@ -1819,7 +1819,8 @@ Deno.serve(async (req) => {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Authorization": `Bearer ${supabaseAnonKey}`,
+              "Authorization": `Bearer ${brochureServiceKey}`,
+              "apikey": brochureServiceKey,
             },
             body: JSON.stringify({ itinerary_id: itineraryBooking.itinerary_id }),
           }
