@@ -32,6 +32,7 @@ const ADMIN_HOSTS = new Set([
  */
 const BUILTIN_GUEST_HOSTS: Record<string, GuestHostTarget> = {
   "book.rolos.co.za": { kind: "portfolio", slug: "rolos-testing" },
+  "book.sleepinafrica.roomsonline.co.za": { kind: "portfolio", slug: "rolos-testing" },
 };
 
 export const currentHost = (): string =>

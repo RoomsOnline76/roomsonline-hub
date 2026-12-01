@@ -213,42 +213,12 @@ const queryClient = new QueryClient({
 const isSurveyDomain = window.location.hostname === "survey.roomsonline.co.za";
 const isBookDomain = window.location.hostname === "book.sleepinafrica.roomsonline.co.za";
 
-// Exception allowlist: Jongensfontein portfolio + its properties render normally
-// on book.sleepinafrica.roomsonline.co.za, bypassing the UnderConstruction page.
-const JONGENSFONTEIN_PORTFOLIO_SLUG = "jongensfontein";
-const JONGENSFONTEIN_PROPERTY_SLUGS = new Set([
-  "dassiesingel-self-catering-units",
-  "fonteinhutte-self-catering-chalets",
-  "seesig-self-catering-chalets",
-  "tidal-pools-self-catering-apartments",
-]);
-
-const isBookDomainAllowedPath = (): boolean => {
-  if (!isBookDomain) return false;
-  const path = window.location.pathname.toLowerCase();
-  // Portfolio pages (any route referencing the portfolio slug)
-  if (path.includes(`/portfolio/${JONGENSFONTEIN_PORTFOLIO_SLUG}`)) return true;
-  if (path.includes(`/${JONGENSFONTEIN_PORTFOLIO_SLUG}`)) return true;
-  // Post-payment / share / bookmark landing pages (bookingId is a UUID, not a slug)
-  if (path.startsWith("/booking-confirmation/")) return true;
-  if (path.startsWith("/journey-confirmation/")) return true;
-  if (path.startsWith("/guest-portal/")) return true;
-  if (path.startsWith("/booking-balance/")) return true;
-  if (path.startsWith("/booking-credit/")) return true;
-
-  // Embed routes used by the booking widget
-  if (path.startsWith("/embed/")) return true;
-  // Property / room / booking / confirmation paths for allowlisted properties
-  for (const slug of JONGENSFONTEIN_PROPERTY_SLUGS) {
-    if (path.includes(`/${slug}`)) return true;
-  }
-  return false;
-};
-
-const bookDomainBlocked = isBookDomain && !isBookDomainAllowedPath();
+// The book domain is a fully open guest booking surface: its root opens the
+// ROLOS Demo portfolio (see BUILTIN_GUEST_HOSTS in lib/guestDomain.ts).
+const bookDomainBlocked = false;
 
 const BookRedirect = () => {
-  if (isBookDomain) return <UnderConstruction />;
+  if (isBookDomain) return <GuestHostLanding />;
   window.location.href = "https://book.sleepinafrica.roomsonline.co.za";
   return null;
 };
@@ -325,7 +295,7 @@ const App = () => (
 
 
                         {/* ═══ Book domain — allowlisted paths render normally ═ */}
-                        {!isBookDomain && (
+                        {(
                           <Route
                             path="/"
                             element={
