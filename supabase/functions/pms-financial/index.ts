@@ -366,7 +366,7 @@ function generateInvoiceHTML(
             <table style="width:100%;border-collapse:collapse;">
               <tr>
                 <td style="vertical-align:top;">
-                  ${logoUrl ? `<img src="${esc(logoUrl)}" alt="${esc(businessName)}" style="max-height:56px;max-width:190px;display:block;margin-bottom:8px;" />` : ""}
+                  ${logoUrl ? `<img src="${esc(logoUrl)}" alt="${esc(businessName)}" height="56" style="height:56px;width:auto;max-height:56px;max-width:190px;border:0;display:block;margin-bottom:8px;" />` : ""}
                   <div style="font-family:${t.headingFont};font-size:24px;color:#ffffff;letter-spacing:0.4px;">${esc(businessName)}</div>
                   ${businessAddress ? `<div style="margin-top:6px;font-size:12px;color:rgba(255,255,255,0.7);">${esc(businessAddress)}</div>` : ""}
                   ${isVatRegistered && vatNumber ? `<div style="margin-top:4px;font-size:12px;color:rgba(255,255,255,0.7);">VAT registration No: ${esc(vatNumber)}</div>` : ""}

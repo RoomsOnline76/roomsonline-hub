@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
       const cur = a.currency || "ZAR";
       const accent = prop?.brand_primary_color || "#E91E8C";
       const logo = prop?.brand_logo_url
-        ? `<img src="${prop.brand_logo_url}" alt="${prop?.name ?? ""}" style="max-height:48px;margin-bottom:16px"/>`
+        ? `<img src="${prop.brand_logo_url}" alt="${prop?.name ?? ""}" height="48" style="height:48px;width:auto;max-width:190px;max-height:48px;border:0;margin-bottom:16px"/>`
         : "";
 
       const html = `

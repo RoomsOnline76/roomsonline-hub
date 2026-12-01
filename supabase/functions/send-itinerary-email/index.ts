@@ -109,14 +109,14 @@ function generateItineraryEmail(itinerary: any, stays: Stay[], brand: ReturnType
   const headerHtml = brand.isBranded
     ? `<tr>
         <td style="padding: 40px 40px 20px; text-align: center; background-color: ${accent}; border-radius: 8px 8px 0 0;">
-          <img src="${brand.logoUrl}" alt="${brand.senderName}" style="max-width: 200px; max-height: 80px; height: auto; margin-bottom: 16px;" />
+          <img src="${brand.logoUrl}" alt="${brand.senderName}" height="64" style="height: 64px; width: auto; max-width: 200px; max-height: 64px; border: 0; margin-bottom: 16px;" />
           <h1 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 600; font-family: Georgia, serif;">Your Journey Awaits</h1>
           <p style="margin: 12px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;">${itinerary.total_nights} nights across ${stays.length} destination${stays.length > 1 ? 's' : ''}</p>
         </td>
       </tr>`
     : `<tr>
         <td style="padding: 40px 40px 20px; text-align: center; border-radius: 8px 8px 0 0;">
-          <img src="${brand.logoUrl}" alt="RoomsOnline" style="max-width: 160px; height: auto; margin-bottom: 16px;" />
+          <img src="${brand.logoUrl}" alt="RoomsOnline" width="160" style="width: 160px; max-width: 160px; height: auto; border: 0; margin-bottom: 16px;" />
           <h1 style="margin: 0; font-size: 28px; color: #333; font-weight: 600; font-family: Georgia, serif;">Your Journey Awaits</h1>
           <p style="margin: 12px 0 0; color: #666; font-size: 14px;">${itinerary.total_nights} nights across ${stays.length} destination${stays.length > 1 ? 's' : ''}</p>
         </td>

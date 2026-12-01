@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
         <tr><td style="background:${primary};padding:20px 24px;text-align:center;">
           ${logoUrl
-            ? `<img src="${logoUrl}" alt="${displayName}" style="max-height:60px;max-width:220px;display:inline-block;" />`
+            ? `<img src="${logoUrl}" alt="${displayName}" height="60" style="height:60px;width:auto;max-height:60px;max-width:220px;border:0;display:inline-block;" />`
             : `<div style="color:#ffffff;font-size:20px;font-weight:bold;">${displayName}</div>`}
         </td></tr>
         <tr><td style="padding:4px 24px 0;">

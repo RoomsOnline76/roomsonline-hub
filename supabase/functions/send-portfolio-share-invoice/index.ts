@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
     const html = `
 <!doctype html><html><body style="font-family:'Helvetica Neue',Arial,sans-serif;color:#1A1A2E;max-width:680px;margin:0 auto;padding:32px;">
   <div style="border-bottom:3px solid ${primary};padding-bottom:16px;margin-bottom:24px;">
-    ${fromProp?.brand_logo_url ? `<img src="${fromProp.brand_logo_url}" alt="${fromProp.name}" style="max-height:60px;"/>` : `<h1 style="margin:0;color:${primary}">${fromProp?.name ?? ""}</h1>`}
+    ${fromProp?.brand_logo_url ? `<img src="${fromProp.brand_logo_url}" alt="${fromProp.name}" height="60" style="height:60px;width:auto;max-width:200px;max-height:60px;border:0;"/>` : `<h1 style="margin:0;color:${primary}">${fromProp?.name ?? ""}</h1>`}
     <p style="margin:8px 0 0;font-size:12px;color:#666">${[fromProp?.address, fromProp?.city, fromProp?.country].filter(Boolean).join(", ")}</p>
   </div>
   <h2 style="color:${primary};margin:0 0 8px">Cross-Property Booking Share Invoice</h2>

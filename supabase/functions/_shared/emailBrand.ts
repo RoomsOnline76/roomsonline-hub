@@ -197,7 +197,7 @@ export function renderBrandedFooterHtml(brand: EmailBrand): string {
 /** Masthead: the property's logo when branded, otherwise its name in the display face. */
 export function renderBrandedHeaderHtml(brand: EmailBrand, title: string): string {
   const logo = brand.logoUrl
-    ? `<img src="${esc(brand.logoUrl)}" alt="${esc(brand.propertyName)}" style="max-height:44px;margin:0 0 12px;display:block;" />`
+    ? `<img src="${esc(brand.logoUrl)}" alt="${esc(brand.propertyName)}" height="44" style="height:44px;width:auto;max-width:190px;max-height:44px;border:0;margin:0 0 12px;display:block;" />`
     : "";
   return `
     <div style="padding:26px 28px 8px;">

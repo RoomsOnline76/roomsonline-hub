@@ -137,7 +137,7 @@ const handler = async (req: Request): Promise<Response> => {
             <!-- Header -->
             <tr>
               <td style="padding: 32px 24px; text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
-                <img src="${logoUrl}" alt="RoomsOnline" style="height: 48px; margin-bottom: 16px;">
+                <img src="${logoUrl}" alt="RoomsOnline" height="48" style="height: 48px; width: auto; border: 0; margin-bottom: 16px;">
                 <h1 style="color: #ffffff; font-size: 24px; margin: 0; font-weight: 600;">Partnership Agreement</h1>
                 <p style="color: #a0aec0; font-size: 14px; margin: 8px 0 0 0;">For Your Review</p>
               </td>
