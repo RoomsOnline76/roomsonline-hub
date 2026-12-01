@@ -345,7 +345,7 @@ function textToHtmlLines(brand: EmailBrand, text: string): string {
 // Helper: generate the email header row with logo
 function generateEmailHeader(brand: ReturnType<typeof resolveBranding>, property: any): string {
   const logo = brand.isBranded
-    ? `<img src="${esc(brand.logoUrl)}" alt="${esc(property.name)}" style="max-width: 190px; max-height: 74px; height: auto; display: block; margin: 0 auto 10px;" />`
+    ? `<img src="${esc(brand.logoUrl)}" alt="${esc(property.name)}" height="64" style="height: 64px; width: auto; max-width: 190px; max-height: 64px; display: block; margin: 0 auto 10px; border: 0;" />`
     : "";
   const location = [property.city, property.country].filter(Boolean).join(", ");
   return `
@@ -395,7 +395,7 @@ function generateEmailFooter(brand: ReturnType<typeof resolveBranding>, property
         <p style="margin: 0 0 14px; color: ${brand.mutedColor}; font-size: 13px;">
           Sleep in Africa by RoomsOnline on behalf of <strong style="color: ${brand.fontColor};">${esc(property.name)}</strong>
         </p>
-        <img src="https://book.sleepinafrica.roomsonline.co.za/images/rol-logo-email.png" alt="RoomsOnline" style="max-width: 160px; height: auto;" />
+        <img src="https://book.sleepinafrica.roomsonline.co.za/images/rol-logo-email.png" alt="RoomsOnline" width="160" style="width: 160px; max-width: 160px; height: auto; border: 0;" />
       </td>
     </tr>
   `;
@@ -1350,7 +1350,7 @@ function generateAdminAlertEmail(booking: any, property: any, errorMessage?: str
           <tr>
             <td style="padding: 30px 40px; background-color: #fafafa; border-radius: 0 0 8px 8px; text-align: center;">
               <p style="margin: 0 0 10px; color: #666; font-size: 12px;">This is an automated alert from RoomsOnline</p>
-              <img src="https://book.sleepinafrica.roomsonline.co.za/images/rol-logo-email.png" alt="RoomsOnline" style="max-width: 120px; height: auto;" />
+              <img src="https://book.sleepinafrica.roomsonline.co.za/images/rol-logo-email.png" alt="RoomsOnline" width="120" style="width: 120px; max-width: 120px; height: auto; border: 0;" />
             </td>
           </tr>
           
