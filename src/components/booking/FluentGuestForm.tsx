@@ -1,4 +1,5 @@
 import { Input } from "@/components/ui/input";
+import { internationalPhoneError, isValidInternationalPhone, INTERNATIONAL_PHONE_HINT } from "@/lib/internationalPhone";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -74,6 +75,8 @@ export function FluentGuestForm({
   onApplyVoucher,
 }: FluentGuestFormProps) {
   const [specialOpen, setSpecialOpen] = useState(false);
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const phoneError = errors.phone || (phoneTouched ? internationalPhoneError(guestPhone) : null);
 
   return (
     <motion.div
@@ -108,17 +111,22 @@ export function FluentGuestForm({
         {errors.email && <p className="text-xs text-destructive mt-0.5">{errors.email}</p>}
       </div>
       <div>
-        <Label htmlFor="fluent-phone" className="text-xs">Phone *</Label>
+        <Label htmlFor="fluent-phone" className="text-xs">Phone (international) *</Label>
         <Input
           id="fluent-phone"
           type="tel"
           value={guestPhone}
           onChange={(e) => onPhoneChange(e.target.value)}
-          onBlur={onBlur}
+          onBlur={() => { setPhoneTouched(true); onBlur?.(); }}
           placeholder="+27 82 123 4567"
-          className={cn("h-10", errors.phone && "border-destructive")}
+          autoComplete="tel"
+          aria-invalid={!!phoneError}
+          aria-describedby="fluent-phone-hint"
+          className={cn("h-10", phoneError && "border-destructive")}
         />
-        {errors.phone && <p className="text-xs text-destructive mt-0.5">{errors.phone}</p>}
+        {phoneError
+          ? <p className="text-xs text-destructive mt-0.5">{phoneError}</p>
+          : <p id="fluent-phone-hint" className="text-xs text-muted-foreground mt-0.5">{INTERNATIONAL_PHONE_HINT}</p>}
       </div>
 
       {onNationalityChange && (

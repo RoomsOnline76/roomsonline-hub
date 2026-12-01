@@ -1,4 +1,6 @@
+import { cn } from "@/lib/utils";
 import { useState, useMemo } from "react";
+import { internationalPhoneError, isValidInternationalPhone, INTERNATIONAL_PHONE_HINT } from "@/lib/internationalPhone";
 import { useNavigate } from "react-router-dom";
 import { useBrandOverride } from "@/hooks/useBrandOverride";
 import { supabase } from "@/integrations/supabase/client";
@@ -138,7 +140,8 @@ export default function JourneyCheckout() {
     if (guestEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
       errors.push("Please enter a valid email address");
     }
-    if (!guestPhone.trim()) errors.push("Phone number is required");
+    const phoneErr = internationalPhoneError(guestPhone);
+    if (phoneErr) errors.push(phoneErr);
     
     setValidationErrors(errors);
     return errors.length === 0;
@@ -503,8 +506,11 @@ export default function JourneyCheckout() {
                         onChange={(e) => setGuestPhone(e.target.value)}
                         onBlur={() => setGuestDetails({ phone: guestPhone })}
                         placeholder="+27 82 123 4567"
-                        className="h-12"
+                        className={cn("h-12", guestPhone.trim() && !isValidInternationalPhone(guestPhone) && "border-destructive")}
                       />
+                      <p className={cn("text-xs", guestPhone.trim() && !isValidInternationalPhone(guestPhone) ? "text-destructive" : "text-muted-foreground")}>
+                        {guestPhone.trim() ? (internationalPhoneError(guestPhone) ?? INTERNATIONAL_PHONE_HINT) : INTERNATIONAL_PHONE_HINT}
+                      </p>
                     </div>
                   </div>
                   <div className="space-y-2">

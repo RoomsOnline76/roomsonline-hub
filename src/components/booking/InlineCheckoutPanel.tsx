@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { internationalPhoneError, isValidInternationalPhone, INTERNATIONAL_PHONE_HINT } from "@/lib/internationalPhone";
 import { useQuery } from "@tanstack/react-query";
 import { usePropertyPaymentMode } from "@/hooks/usePropertyPaymentMode";
 import { useResolvedCancellationPolicy } from "@/hooks/useResolvedCancellationPolicy";
@@ -117,15 +118,15 @@ export function InlineCheckoutPanel({
   const isFormValid =
     guestDetails.name.trim().length >= 2 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestDetails.email) &&
-    guestDetails.phone.trim().length >= 10;
+    isValidInternationalPhone(guestDetails.phone);
 
   const validateForm = () => {
     const e: Record<string, string> = {};
     if (!guestDetails.name.trim()) e.name = "Required";
     if (!guestDetails.email.trim()) e.email = "Required";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestDetails.email)) e.email = "Invalid email";
-    if (!guestDetails.phone.trim()) e.phone = "Required";
-    else if (guestDetails.phone.trim().length < 10) e.phone = "Min 10 digits";
+    const phoneErr = internationalPhoneError(guestDetails.phone);
+    if (phoneErr) e.phone = phoneErr;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -369,16 +370,19 @@ export function InlineCheckoutPanel({
             {errors.email && <p className="text-xs text-destructive mt-0.5">{errors.email}</p>}
           </div>
           <div>
-            <Label htmlFor="checkout-phone" className="text-xs">Phone *</Label>
+            <Label htmlFor="checkout-phone" className="text-xs">Phone (international) *</Label>
             <Input
               id="checkout-phone"
               type="tel"
               value={guestDetails.phone}
               onChange={(e) => setGuestDetails({ phone: e.target.value })}
+              onBlur={() => setErrors((prev) => { const n = { ...prev }; const pe = internationalPhoneError(guestDetails.phone); if (pe) n.phone = pe; else delete n.phone; return n; })}
               placeholder="+27 82 123 4567"
               className={cn("h-10", errors.phone && "border-destructive")}
             />
-            {errors.phone && <p className="text-xs text-destructive mt-0.5">{errors.phone}</p>}
+            {errors.phone
+              ? <p className="text-xs text-destructive mt-0.5">{errors.phone}</p>
+              : <p className="text-xs text-muted-foreground mt-0.5">{INTERNATIONAL_PHONE_HINT}</p>}
           </div>
         </div>
 

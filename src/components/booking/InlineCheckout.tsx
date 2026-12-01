@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { internationalPhoneError, isValidInternationalPhone, INTERNATIONAL_PHONE_HINT } from "@/lib/internationalPhone";
 import { format, parseISO } from "date-fns";
 import { CreditCard, Lock, X, ChevronDown, ChevronUp, AlertCircle, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -58,9 +59,8 @@ export function InlineCheckout({
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestDetails.email)) {
       newErrors.email = "Invalid email format";
     }
-    if (!guestDetails.phone.trim()) {
-      newErrors.phone = "Phone is required";
-    }
+    const phoneErr = internationalPhoneError(guestDetails.phone);
+    if (phoneErr) newErrors.phone = phoneErr;
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -302,7 +302,7 @@ export function InlineCheckout({
                   </div>
                   
                   <div>
-                    <Label htmlFor="guest-phone">Phone</Label>
+                    <Label htmlFor="guest-phone">Phone (international) *</Label>
                     <Input
                       id="guest-phone"
                       type="tel"
@@ -311,6 +311,7 @@ export function InlineCheckout({
                       placeholder="+27 82 123 4567"
                       className={cn(errors.phone && "border-destructive")}
                     />
+                    {!errors.phone && <p className="text-xs text-muted-foreground mt-1">{INTERNATIONAL_PHONE_HINT}</p>}
                     {errors.phone && (
                       <p className="text-xs text-destructive mt-1">{errors.phone}</p>
                     )}

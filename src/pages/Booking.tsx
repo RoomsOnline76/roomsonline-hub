@@ -1,4 +1,5 @@
 import { useParams, useSearchParams, Link, useNavigate } from "react-router-dom";
+import { internationalPhoneError, isValidInternationalPhone, INTERNATIONAL_PHONE_HINT } from "@/lib/internationalPhone";
 import { AnnouncementBanner } from "@/components/showcase/AnnouncementBanner";
 import { SpecialsBanner } from "@/components/showcase/SpecialsBanner";
 import { PackageCards } from "@/components/showcase/PackageCards";
@@ -67,7 +68,7 @@ import {
 const bookingSchema = z.object({
   guest_name: z.string().min(2, "Name must be at least 2 characters"),
   guest_email: z.string().email("Invalid email address"),
-  guest_phone: z.string().min(10, "Phone must be at least 10 digits").regex(/^\+?[0-9\s-]+$/, "Invalid phone format"),
+  guest_phone: z.string().superRefine((v, ctx) => { const e = internationalPhoneError(v); if (e) ctx.addIssue({ code: z.ZodIssueCode.custom, message: e }); }),
   special_requests: z.string().optional(),
 });
 
@@ -1785,7 +1786,7 @@ const Booking = () => {
   // Form validation for required fields
   const isFormValid = guestName.trim().length >= 2 && 
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail) && 
-    guestPhone.trim().length >= 10 &&
+    isValidInternationalPhone(guestPhone) &&
     stayRuleBlocks.length === 0;
 
 
@@ -1796,7 +1797,7 @@ const Booking = () => {
     const missing: string[] = [];
     if (guestName.trim().length < 2) missing.push("Full name (min 2 characters)");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) missing.push("Valid email address");
-    if (guestPhone.trim().length < 10) missing.push("Phone number (min 10 digits)");
+    if (!isValidInternationalPhone(guestPhone)) missing.push("Phone number with country code (e.g. +27 82 123 4567)");
     missing.push(...stayRuleBlocks);
     return missing;
 
