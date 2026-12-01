@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useLiveRoomRates } from "@/hooks/useLiveRoomRates";
 import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { usePageSEO } from "@/hooks/usePageSEO";
@@ -215,6 +216,7 @@ export default function PropertyShowcase() {
   const { createBookingSession } = useNightsBridgeTracking();
   const { trackPropertyView } = useBehavioralMemory();
   const [property, setPropertyData] = useState<Property | null>(null);
+  const liveRateFor = useLiveRoomRates(property?.id, (property as any)?.external_system);
   const facilityLabels = useAmenityLabels(property?.amenities?.facilities);
   const [availability, setAvailability] = useState<Map<string, AvailabilityData>>(new Map());
   const [nextAvailableDay, setNextAvailableDay] = useState<Map<string, { date: string; dayName: string; units: number }>>(new Map());
@@ -763,6 +765,8 @@ export default function PropertyShowcase() {
   };
 
   const getLowestRateForRoom = (room: RoomType): number | null => {
+    const live = liveRateFor(room.id, room.name, (room as any).linked_rolos_id);
+    if (live) return live;
     // Priority 1: Check linked rate types FIRST (wizard-configured rates for manual properties)
     const roomData = property?.amenities?.room_types?.find((rt: any) => 
       (rt.id || rt.room_type_id) === room.id

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLiveRoomRates } from "@/hooks/useLiveRoomRates";
 import { useAmenityLabels } from "@/hooks/useAmenityLabels";
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useBrandOverride } from "@/hooks/useBrandOverride";
@@ -160,6 +161,7 @@ export default function RoomShowcase() {
   const mobileBooking = useMobileBooking();
   const [property, setProperty] = useState<Property | null>(null);
   const [room, setRoom] = useState<RoomType | null>(null);
+  const liveRateFor = useLiveRoomRates(property?.id, property?.external_system);
   const roomFacilityLabels = useAmenityLabels(room?.facilities);
   const roomAmenityLabels = useAmenityLabels(room?.amenities);
   const [rates, setRates] = useState<RateData[]>([]);
@@ -536,6 +538,8 @@ export default function RoomShowcase() {
   // Calculate lowest rate from linked rate types first, then live rates, cachedRate, dailyRate, pms_rates, property_rates
   const getLowestRate = (): number | null => {
     const roomAny = room as any;
+    const live = liveRateFor(roomAny?.id, roomAny?.name, roomAny?.linked_rolos_id);
+    if (live) return live;
     
     // First check linked rate types (wizard-configured rates for manual properties)
     if (roomAny?.linkedRateTypes?.length > 0) {
