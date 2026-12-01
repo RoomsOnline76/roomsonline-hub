@@ -366,8 +366,9 @@ export default function EmbedProperty() {
   // per-day data (and triggers background cache refresh if stale).
   const [liveRates, setLiveRates] = useState<LivePropertyRates | null>(null);
   useEffect(() => {
-    if (!property?.id || !property?.external_system) return;
-    if (property.external_system === "manual" || property.external_system === "roomsonline") return;
+    // Every property (ROL'OS native, manual and PMS-backed) prices through the
+    // orchestrator so guests see the authored rate plans, never fallback rates.
+    if (!property?.id) return;
 
     let cancelled = false;
     const refetchCache = async () => {
@@ -492,7 +493,8 @@ export default function EmbedProperty() {
             const matchedRoom = roomTypes.find(rt =>
               rt.hostfully_room_id === liveRoom.roomTypeId ||
               rt.id === liveRoom.roomTypeId ||
-              rt.name === liveRoom.roomName
+              (rt as any).linked_rolos_id === liveRoom.roomTypeId ||
+              rt.name?.trim().toLowerCase() === liveRoom.roomName?.trim().toLowerCase()
             );
             if (!matchedRoom) continue;
             const hasPerDayData = Object.keys(liveRoom.availableByDate).length > 0;
@@ -699,7 +701,7 @@ export default function EmbedProperty() {
     // Full Stay plans quote the whole stay, not the nightly sum. The grid quote
     // is only usable when it covers exactly these nights.
     const liveStayQuote = liveRates?.rooms.find((r) =>
-      r.roomTypeId === roomId || r.roomName === roomName
+      r.roomTypeId === roomId || r.roomTypeId === room?.linked_rolos_id || r.roomName?.trim().toLowerCase() === roomName?.trim().toLowerCase()
     )?.stayQuote ?? null;
     const rateTypeStayQuote = liveStayQuote && Number(liveStayQuote.nights) === nightlyRates.length
       ? liveStayQuote
@@ -1064,7 +1066,12 @@ export default function EmbedProperty() {
                const baseFallback = rate ?? rolosPlan?.base_rate ?? wizardRate ?? null;
                // Use today's season rate for the room card display price
                const todayDateStr = format(today, 'yyyy-MM-dd');
-               const effectiveRate = resolveSeasonRate(room.id, room.name, todayDateStr, baseFallback);
+               // Live rate-plan price first (selected check-in, then today, then the
+               // lowest live nightly rate); the season/base rate is only a fallback
+               // while the live quote loads or when the orchestrator is unreachable.
+               const liveRoomRate = liveRates?.rooms.find((lr) => lr.roomTypeId === room.id || lr.roomTypeId === room.linked_rolos_id || lr.roomName?.trim().toLowerCase() === room.name?.trim().toLowerCase());
+               const cachedLive = pmsCacheMap[room.id]?.[checkIn]?.rate || pmsCacheMap[room.id]?.[todayDateStr]?.rate || null;
+               const effectiveRate = liveRoomRate?.ratesByDate[checkIn] || liveRoomRate?.ratesByDate[todayDateStr] || cachedLive || liveRoomRate?.minRate || resolveSeasonRate(room.id, room.name, todayDateStr, baseFallback);
               const roomImages = Array.isArray(room.images)
                 ? room.images.map((img: any) => img?.url || img).filter(Boolean)
                 : [];
